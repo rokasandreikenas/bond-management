@@ -14,7 +14,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:up": "docker compose up -d --wait",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "db:migrate": "turbo run db:migrate",
+    "db:rollback": "turbo run db:rollback",
+    "db:seed": "turbo run db:seed"
   },
   "devDependencies": {
     "prettier": "catalog:",
