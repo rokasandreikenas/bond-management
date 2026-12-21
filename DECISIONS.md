@@ -30,8 +30,6 @@
 
 - One zod schema in `packages/contract`, used by the form for UX and by the API for enforcement.
   Each error has a path (`coupons.3.payAt`) and a rule name, as in Appendix B.
-- Cross-field rules still run when another field has the wrong type (zod's `when`), so the user
-  sees every problem in one round trip.
 - Rule 11 is reported on `matureAt`, as in Appendix B, not on the coupon rows.
 - One rule beyond the spec: payment dates must increase with `no` (`couponsPayAtAscending`).
   Coupon 2 paying before coupon 1 is almost certainly a typo.
