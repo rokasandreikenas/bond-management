@@ -14,7 +14,7 @@
 - Amounts, the rate and supply travel as **decimal strings** (`"100.00"`), never JS numbers, so
   nothing passes through a float. Comparisons use BigInt.
 - Amounts allow the currency's minor unit (2 decimals), the rate up to 4.
-- The cost: any arithmetic would need a decimal library. Nothing needs it yet.
+- The cost: no built-in arithmetic, so the few calculations are done by hand with BigInt.
 
 ## Validation
 
@@ -67,5 +67,27 @@
 - **The summary card is a preview only.** Total nominal and annual interest are exact; the
   per-coupon figure is rounded to the minor unit and marked `≈`. Amounts are never filled in for the
   user.
-- **Form tests** cover what the schema can't: schedule generation, renumbering and server errors
-  landing on the right inputs (Vitest + Testing Library). No browser e2e.
+
+## Testing
+
+- **Contract** (unit): every validation rule and the schedule generator. The rules live there, so
+  that's where they're pinned down.
+- **API** (e2e, real Postgres): the transaction rolls back when a coupon fails, 409 on a duplicate
+  ticker, Appendix B as a 422, and the list's filters, sorting and pagination.
+- **Web** (Vitest + Testing Library): what the schema can't cover, i.e. schedule generation,
+  renumbering, and server errors landing on the right inputs. Plus the pure helpers.
+- Left out: browser e2e (Playwright) and visual tests. The form test and a manual pass over the
+  deploy covered the same ground at this size.
+
+## Left out
+
+- Auth, editing and deleting bonds, a bond detail page.
+- i18n: the UI is English only, and dates show as `YYYY-MM-DD` in the list.
+- Production hosting: the demo runs on Railway; at Axiology it would go to Azure.
+
+## Weak spots
+
+- **Sorting by nominal value ignores currency**: €100 and $100 sort as equal.
+- Offset pagination can skip or repeat rows when bonds are added while paging.
+- The date inputs are the browser's own, so they show the user's locale format.
+- Country is a list built from `Intl.DisplayNames`; the API only checks the format.
