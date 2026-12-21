@@ -11,3 +11,6 @@
 - **oxlint instead of ESLint.** Nest 12's template ships with it, and on the web side the
   `eslint-config-next` plugins don't support ESLint 10 yet. One fast linter for the whole repo.
   The cost: not every ESLint rule or plugin has an oxlint equivalent.
+- **Arrow functions everywhere**, except Nest controller and service methods, since decorators
+  need class methods. Enforced by lint (`func-style`, `prefer-arrow-callback`,
+  `react/function-component-definition`), so style doesn't come up in review.
