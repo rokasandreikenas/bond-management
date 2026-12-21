@@ -9,6 +9,7 @@
     "lint": "oxlint --type-aware src/",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
+    "test:e2e": "vitest run --config vitest.config.e2e.ts",
     "db:migrate": "sequelize-cli db:migrate --options-path .sequelizerc.cjs",
     "db:rollback": "sequelize-cli db:migrate:undo --options-path .sequelizerc.cjs",
     "db:seed": "sequelize-cli db:seed:all --options-path .sequelizerc.cjs"
