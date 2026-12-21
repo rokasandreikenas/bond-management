@@ -4,6 +4,7 @@ import { useWatch } from 'react-hook-form';
 import { useBondForm } from '@/hooks/use-bond-form';
 import { bondPreview } from '@/utils/bond-preview';
 import { formatDecimal, formatMoney } from '@/utils/format';
+import SummaryArc from './summary-arc';
 import SummaryLine from './summary-line';
 
 const PLACEHOLDER = '—';
@@ -69,20 +70,7 @@ const BondSummaryCard = () => {
           value={`${coupons.length} · ${interestInterval}`}
         />
       </dl>
-      <svg
-        aria-hidden
-        viewBox="0 0 420 420"
-        className="pointer-events-none absolute -right-[290px] -bottom-[300px] size-[420px]"
-      >
-        <circle
-          cx="210"
-          cy="210"
-          r="170"
-          fill="none"
-          strokeWidth="56"
-          className="stroke-primary/35"
-        />
-      </svg>
+      <SummaryArc />
     </aside>
   );
 };
