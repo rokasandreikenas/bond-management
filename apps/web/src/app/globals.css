@@ -1,1 +1,24 @@
 @import 'tailwindcss';
+
+/* Tokens from the Paper file "Axiology — Bond Register". */
+@theme {
+  --color-bg: #1b171a;
+  --color-surface: #252024;
+  --color-border: #3a3639;
+  --color-text: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-dim: #6b6469;
+  --color-primary: #0069ea;
+  --color-primary-tint: #16203a;
+  --color-live: #4ade80;
+  --color-danger: #f87171;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-zilla-slab), Georgia, serif;
+
+  --radius-md: 12px;
+}
+
+:root {
+  color-scheme: dark;
+}

@@ -49,3 +49,13 @@
   and checks that no bond is left.
 - The name filter escapes `\`, `%` and `_`, so they match literally.
 - Offset pagination with a count. Fine at this size; keyset pagination would be next.
+
+## Web
+
+- **The URL is the state** for the list (filters, sort, page), via nuqs: links are shareable and
+  the back button works.
+- **Fetched in the browser** from the separate API with TanStack Query; the previous page stays on
+  screen while the next one loads.
+- **Decimals are formatted as strings** (digit grouping only, never `Number()`), so the digits shown
+  are the digits stored. Dates show the UTC day.
+- Loading, empty and error states are explicit; errors show the API's message and a retry.

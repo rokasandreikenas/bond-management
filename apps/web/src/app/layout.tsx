@@ -1,14 +1,27 @@
 import type { Metadata } from 'next';
+import { Inter, Zilla_Slab } from 'next/font/google';
+import { Providers } from './providers';
 import './globals.css';
+
+const inter = Inter({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-inter',
+});
+
+const zillaSlab = Zilla_Slab({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['300', '400'],
+  variable: '--font-zilla-slab',
+});
 
 export const metadata: Metadata = {
   title: 'Bond Register',
 };
 
 const RootLayout = ({ children }: LayoutProps<'/'>) => (
-  <html lang="en">
-    <body className="min-h-screen bg-white text-zinc-900 antialiased">
-      {children}
+  <html lang="en" className={`${inter.variable} ${zillaSlab.variable}`}>
+    <body className="min-h-screen bg-bg font-sans text-text antialiased">
+      <Providers>{children}</Providers>
     </body>
   </html>
 );
