@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import PageContainer from '@/components/layout/page-container';
+import PageTitle from '@/components/layout/page-title';
 import SiteHeader from '@/components/layout/site-header';
 import BondList from './_components/bond-list';
 import BondListFallback from './_components/bond-list-fallback';
@@ -15,9 +16,7 @@ const BondsPage = () => {
     <>
       <SiteHeader action={<IssueBondLink />} />
       <PageContainer>
-        <h1 className="font-display text-[56px] leading-[60px] font-light tracking-[-0.015em]">
-          Bond register
-        </h1>
+        <PageTitle>Bond register</PageTitle>
         {/* The list reads its state from the URL, which only exists at request time. */}
         <Suspense fallback={<BondListFallback />}>
           <BondList />

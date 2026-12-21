@@ -35,6 +35,11 @@ describe('createBondSchema fields', () => {
     expect(errorsFor({ ...appendixA(), interestRate: '100' })).toEqual([]);
   });
 
+  it('asks for a date when the field is empty', () => {
+    const result = createBondSchema.safeParse({ ...appendixA(), issuedAt: '' });
+    expect(result.error?.issues[0]?.message).toBe('Date is required');
+  });
+
   it('rejects fields that are not part of the contract', () => {
     expect(errorsFor({ ...appendixA(), status: 'matured' })).toEqual([
       { path: '', rule: 'unrecognized_keys' },

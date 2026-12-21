@@ -7,7 +7,8 @@ const IssueBondLink = () => {
     <Button
       asChild
       variant="outline"
-      className="h-11 gap-2.5 rounded-full border-[1.5px] border-primary bg-transparent px-4 font-display text-[15px] leading-[18px] font-normal tracking-[0.04em] uppercase hover:bg-accent sm:px-6"
+      size="pill"
+      className="border-[1.5px] border-primary bg-transparent px-4 hover:bg-accent sm:px-6"
     >
       <Link href="/bonds/new">
         Issue new bond
