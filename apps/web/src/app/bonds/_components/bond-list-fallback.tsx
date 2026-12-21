@@ -7,18 +7,20 @@ import SkeletonRows from './skeleton-rows';
 const noop = () => {};
 
 /** Shown while the client reads the URL; matches the loaded layout so nothing jumps. */
-const BondListFallback = () => (
-  <>
-    <BondFilters
-      name=""
-      onNameChange={noop}
-      status={[]}
-      onStatusChange={noop}
-    />
-    <BondTable sort="issuedAt" order="desc" busy>
-      <SkeletonRows count={10} />
-    </BondTable>
-  </>
-);
+const BondListFallback = () => {
+  return (
+    <>
+      <BondFilters
+        name=""
+        onNameChange={noop}
+        status={[]}
+        onStatusChange={noop}
+      />
+      <BondTable sort="issuedAt" order="desc" busy>
+        <SkeletonRows count={10} />
+      </BondTable>
+    </>
+  );
+};
 
 export default BondListFallback;

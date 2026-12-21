@@ -8,22 +8,24 @@ type BondsErrorProps = {
   retrying: boolean;
 };
 
-const BondsError = ({ error, onRetry, retrying }: BondsErrorProps) => (
-  <TableMessage
-    alert
-    title="Couldn’t load bonds"
-    description={describeError(error)}
-    action={
-      <Button
-        variant="outline"
-        className="h-9 rounded-full px-5"
-        onClick={onRetry}
-        disabled={retrying}
-      >
-        {retrying ? 'Retrying…' : 'Retry'}
-      </Button>
-    }
-  />
-);
+const BondsError = ({ error, onRetry, retrying }: BondsErrorProps) => {
+  return (
+    <TableMessage
+      alert
+      title="Couldn’t load bonds"
+      description={describeError(error)}
+      action={
+        <Button
+          variant="outline"
+          className="h-9 rounded-full px-5"
+          onClick={onRetry}
+          disabled={retrying}
+        >
+          {retrying ? 'Retrying…' : 'Retry'}
+        </Button>
+      }
+    />
+  );
+};
 
 export default BondsError;

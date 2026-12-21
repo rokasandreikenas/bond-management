@@ -19,12 +19,14 @@ export const metadata: Metadata = {
   title: 'Bond Register',
 };
 
-const RootLayout = ({ children }: LayoutProps<'/'>) => (
-  <html lang="en" className={cn(inter.variable, zillaSlab.variable)}>
-    <body className="min-h-screen antialiased">
-      <Providers>{children}</Providers>
-    </body>
-  </html>
-);
+const RootLayout = ({ children }: LayoutProps<'/'>) => {
+  return (
+    <html lang="en" className={cn(inter.variable, zillaSlab.variable)}>
+      <body className="min-h-screen antialiased">
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+};
 
 export default RootLayout;
