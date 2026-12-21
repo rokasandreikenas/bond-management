@@ -2,37 +2,38 @@
 
 ## Tooling
 
-- **Monorepo (pnpm workspaces + Turborepo).** The API and the web app share one package,
-  `packages/contract`, so types and validation rules are defined once. Turbo builds it before the apps.
-- **Node 26**, the current Active LTS.
-- **TypeScript 6.0, not 7.** The Nest 12 CLI compiles through the TypeScript compiler API, which
-  TS 7 doesn't expose yet (`nest build` fails on 7.1). 6.0 is the bridge release to 7, so upgrading
-  later should be a version bump.
-- **oxlint instead of ESLint.** Nest 12's template ships with it, and on the web side the
-  `eslint-config-next` plugins don't support ESLint 10 yet. One fast linter for the whole repo.
-  The cost: not every ESLint rule or plugin has an oxlint equivalent.
-- **Arrow functions everywhere**, except Nest controller and service methods, since decorators
-  need class methods. Enforced by lint (`func-style`, `prefer-arrow-callback`,
-  `react/function-component-definition`), so style doesn't come up in review.
+- **Monorepo** (pnpm + Turborepo): the API and the web app share `packages/contract`, so types
+  and validation rules live in one place.
+- **TypeScript 6, not 7**: the Nest 12 CLI doesn't support TS 7 yet.
+- **oxlint**: Nest 12 ships with it, and `eslint-config-next` doesn't support ESLint 10 yet.
+  Not every ESLint rule has an equivalent.
+- Arrow functions everywhere except Nest class methods, enforced by lint.
 
-## Money, rates and quantities
+## Money
 
-- **Decimal strings on the wire**: `"100.00"`, `"3.75"`, `"10000"`. Never a JS `number`, so a value
-  never passes through a float between the form and the database. Checks like `> 0` and `≤ 100`
-  compare BigInt-scaled integers.
-- Plain decimals only: no exponent, no thousands separators, no leading zeros. Amounts allow at
-  most the currency's minor unit (2 for EUR, USD and GBP) and 18 integer digits. The rate allows
-  up to 4 decimals.
-- The cost: the client can't do arithmetic on these without a decimal library. Nothing needs it
-  right now, since the schedule generator leaves amounts empty.
+- Amounts, the rate and supply travel as **decimal strings** (`"100.00"`), never JS numbers, so
+  nothing passes through a float. Comparisons use BigInt.
+- Amounts allow the currency's minor unit (2 decimals), the rate up to 4.
+- The cost: any arithmetic would need a decimal library. Nothing needs it yet.
 
 ## Validation
 
-- One zod schema in `packages/contract`, used by the form for UX and by the API for enforcement.
-  Each error has a path (`coupons.3.payAt`) and a rule name, as in Appendix B.
-- Rule 11 is reported on `matureAt`, as in Appendix B, not on the coupon rows.
-- One rule beyond the spec: payment dates must increase with `no` (`couponsPayAtAscending`).
-  Coupon 2 paying before coupon 1 is almost certainly a typo.
-- `countryCode` is checked as two uppercase letters (rule 3), not against the ISO list.
-- At most 1200 coupons per bond (100 years of monthly payments), to keep request size bounded.
-- Ticker uniqueness can't be checked here. The database enforces it and the API returns 409.
+- One zod schema in `packages/contract`, used by the form (UX) and the API (enforcement). Errors
+  carry a `path` and a `rule`, as in Appendix B.
+- One extra rule: coupon payment dates must increase with `no`.
+- `countryCode` is checked for format only, not against the ISO list.
+- At most 1200 coupons per bond.
+
+## Database
+
+- Migrations and the seed run with `sequelize-cli`, written in TypeScript with `queryInterface`.
+  The config is `.sequelizerc.cjs`, because the CLI can't load `.sequelizerc` in an ESM package
+  on Node 26 ([sequelize/cli#1570](https://github.com/sequelize/cli/issues/1570)).
+- Field rules are repeated as CHECK constraints. Rules 10 and 11 span two tables, so they're
+  enforced in the app, inside the create transaction.
+- `NUMERIC` for money and the rate, `BIGINT` for supply. The pg driver returns them as strings.
+- **Status isn't stored**: a bond is `matured` once `mature_at <= now()`, so it never goes stale.
+- `uuidv7()` ids, and a `pg_trgm` index for the name search.
+- Postgres runs on port 5440, so it doesn't clash with a local one.
+- The seed (Appendix A plus 30 bonds) inserts rows directly, so it can include matured bonds.
+  Running it again resets the tables.
