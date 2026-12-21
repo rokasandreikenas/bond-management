@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "func-style": ["error", "expression"],
+    "prefer-arrow-callback": "error"
+  },
+  "env": {
+    "node": true
+  }
+}
