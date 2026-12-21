@@ -28,20 +28,25 @@ const BondList = () => {
     history: 'push',
   });
   const query = toBondListQuery(params);
-  const { data, error, isPending, isPlaceholderData, refetch, isRefetching } =
-    useBondsQuery(query);
+  const {
+    data: bondList,
+    error,
+    isPending,
+    isPlaceholderData,
+    refetch,
+    isRefetching,
+  } = useBondsQuery(query);
 
   const setName = useCallback(
-    (name: string) => void setParams({ name, page: null }),
+    (name: string) => setParams({ name, page: null }),
     [setParams],
   );
-  const setStatus = (status: BondStatus[]) =>
-    void setParams({ status, page: null });
-  const setSize = (size: PageSize) => void setParams({ size, page: null });
+  const setStatus = (status: BondStatus[]) => setParams({ status, page: null });
+  const setSize = (size: PageSize) => setParams({ size, page: null });
   const clearFilters = () =>
-    void setParams({ name: null, status: null, page: null });
+    setParams({ name: null, status: null, page: null });
   const sortBy = (field: BondSortField) =>
-    void setParams({
+    setParams({
       sort: field,
       order: params.sort === field && params.order === 'desc' ? 'asc' : 'desc',
       page: null,
@@ -54,7 +59,7 @@ const BondList = () => {
       return (
         <BondsError
           error={error}
-          onRetry={() => void refetch()}
+          onRetry={() => refetch()}
           retrying={isRefetching}
         />
       );
@@ -62,20 +67,20 @@ const BondList = () => {
     if (isPending) {
       return <SkeletonRows count={Math.min(params.size, MAX_SKELETON_ROWS)} />;
     }
-    if (data.items.length > 0) {
-      return data.items.map((bond, i) => (
+    if (bondList.items.length > 0) {
+      return bondList.items.map((bond, i) => (
         <BondRow
           key={bond.id}
           bond={bond}
-          rowNumber={(data.page - 1) * data.size + i + 1}
+          rowNumber={(bondList.page - 1) * bondList.size + i + 1}
         />
       ));
     }
-    if (data.total > 0) {
+    if (bondList.total > 0) {
       return (
         <PageOutOfRange
-          page={data.page}
-          onFirstPage={() => void setParams({ page: null })}
+          page={bondList.page}
+          onFirstPage={() => setParams({ page: null })}
         />
       );
     }
@@ -87,7 +92,7 @@ const BondList = () => {
     );
   })();
 
-  const loaded = data && !error ? data : undefined;
+  const loaded = bondList && !error ? bondList : undefined;
 
   return (
     <>

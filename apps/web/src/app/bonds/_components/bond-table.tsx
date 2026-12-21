@@ -14,7 +14,6 @@ import SortHeader from './sort-header';
 type BondTableProps = SortState & {
   onSort?: (field: BondSortField) => void;
   busy?: boolean;
-  /** Rows are from the previous query while the next one loads. */
   stale?: boolean;
   children: ReactNode;
 };
