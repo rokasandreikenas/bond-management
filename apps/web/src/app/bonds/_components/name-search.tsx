@@ -18,7 +18,7 @@ type NameSearchProps = {
   onChange: (name: string) => void;
 };
 
-export const NameSearch = ({ value, onChange }: NameSearchProps) => {
+const NameSearch = ({ value, onChange }: NameSearchProps) => {
   const id = useId();
   const [draft, setDraft] = useState(value);
   const [synced, setSynced] = useState(value);
@@ -71,3 +71,5 @@ export const NameSearch = ({ value, onChange }: NameSearchProps) => {
     </div>
   );
 };
+
+export default NameSearch;

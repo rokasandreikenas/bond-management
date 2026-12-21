@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { LuArrowDownRight } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 
-export const IssueBondLink = () => (
+const IssueBondLink = () => (
   <Button
     asChild
     variant="outline"
@@ -14,3 +14,5 @@ export const IssueBondLink = () => (
     </Link>
   </Button>
 );
+
+export default IssueBondLink;

@@ -7,7 +7,7 @@ type PageArrowProps = {
   href?: string;
 };
 
-export const PageArrow = ({ direction, href }: PageArrowProps) => {
+const PageArrow = ({ direction, href }: PageArrowProps) => {
   const label = direction === 'previous' ? 'Previous page' : 'Next page';
   const Icon = direction === 'previous' ? LuChevronLeft : LuChevronRight;
   const icon = <Icon aria-hidden className="size-3.5" />;
@@ -35,3 +35,5 @@ export const PageArrow = ({ direction, href }: PageArrowProps) => {
     </Button>
   );
 };
+
+export default PageArrow;

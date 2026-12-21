@@ -18,7 +18,7 @@ const createQueryClient = () =>
     },
   });
 
-export const Providers = ({ children }: { children: ReactNode }) => {
+const Providers = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(createQueryClient);
 
   return (
@@ -27,3 +27,5 @@ export const Providers = ({ children }: { children: ReactNode }) => {
     </QueryClientProvider>
   );
 };
+
+export default Providers;

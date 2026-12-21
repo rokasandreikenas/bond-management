@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { STATUS_LABELS } from '@/utils/bond-status';
 import { cn } from '@/utils/cn';
 
-export const StatusBadge = ({ status }: { status: BondStatus }) => {
+const StatusBadge = ({ status }: { status: BondStatus }) => {
   const live = status === 'live';
   return (
     <Badge
@@ -24,3 +24,5 @@ export const StatusBadge = ({ status }: { status: BondStatus }) => {
     </Badge>
   );
 };
+
+export default StatusBadge;

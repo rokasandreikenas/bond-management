@@ -1,6 +1,6 @@
 import type { BondStatus } from '@bond/contract';
-import { NameSearch } from './name-search';
-import { StatusFilter } from './status-filter';
+import NameSearch from './name-search';
+import StatusFilter from './status-filter';
 
 type BondFiltersProps = {
   name: string;
@@ -10,7 +10,7 @@ type BondFiltersProps = {
   total?: number;
 };
 
-export const BondFilters = ({
+const BondFilters = ({
   name,
   onNameChange,
   status,
@@ -28,3 +28,5 @@ export const BondFilters = ({
     </p>
   </div>
 );
+
+export default BondFilters;

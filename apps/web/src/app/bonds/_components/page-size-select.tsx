@@ -16,7 +16,7 @@ type PageSizeSelectProps = {
   onChange: (size: PageSize) => void;
 };
 
-export const PageSizeSelect = ({ value, onChange }: PageSizeSelectProps) => {
+const PageSizeSelect = ({ value, onChange }: PageSizeSelectProps) => {
   const id = useId();
 
   const handleChange = (next: string) => {
@@ -45,3 +45,5 @@ export const PageSizeSelect = ({ value, onChange }: PageSizeSelectProps) => {
     </div>
   );
 };
+
+export default PageSizeSelect;

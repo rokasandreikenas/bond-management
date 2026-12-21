@@ -12,7 +12,7 @@ type SortHeaderProps = SortState & {
   className?: string;
 };
 
-export const SortHeader = ({
+const SortHeader = ({
   field,
   label,
   sort,
@@ -48,3 +48,5 @@ export const SortHeader = ({
     </TableHead>
   );
 };
+
+export default SortHeader;

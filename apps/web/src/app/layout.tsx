@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Zilla_Slab } from 'next/font/google';
 import { cn } from '@/utils/cn';
-import { Providers } from './providers';
+import Providers from './providers';
 import './globals.css';
 
 const inter = Inter({

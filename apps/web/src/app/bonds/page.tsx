@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { PageContainer } from '@/components/layout/page-container';
-import { SiteHeader } from '@/components/layout/site-header';
-import { BondList } from './_components/bond-list';
-import { BondListFallback } from './_components/bond-list-fallback';
-import { IssueBondLink } from './_components/issue-bond-link';
+import PageContainer from '@/components/layout/page-container';
+import SiteHeader from '@/components/layout/site-header';
+import BondList from './_components/bond-list';
+import BondListFallback from './_components/bond-list-fallback';
+import IssueBondLink from './_components/issue-bond-link';
 
 export const metadata: Metadata = {
   title: 'Bond register · Axiology',

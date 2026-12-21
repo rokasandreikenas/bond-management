@@ -11,7 +11,7 @@ type StatusFilterProps = {
   onChange: (statuses: BondStatus[]) => void;
 };
 
-export const StatusFilter = ({ value, onChange }: StatusFilterProps) => {
+const StatusFilter = ({ value, onChange }: StatusFilterProps) => {
   const labelId = useId();
   const selected = value.length > 0 ? value : BOND_STATUSES;
 
@@ -53,3 +53,5 @@ export const StatusFilter = ({ value, onChange }: StatusFilterProps) => {
     </div>
   );
 };
+
+export default StatusFilter;

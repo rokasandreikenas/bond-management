@@ -2,13 +2,13 @@ import type { BondDto } from '@bond/contract';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { cn } from '@/utils/cn';
 import { formatDate, formatDecimal } from '@/utils/format';
-import { StatusBadge } from './status-badge';
+import StatusBadge from './status-badge';
 
 const cell = 'h-15 p-0 text-[15px] leading-[18px]';
 
 type BondRowProps = { bond: BondDto; rowNumber: number };
 
-export const BondRow = ({ bond, rowNumber }: BondRowProps) => (
+const BondRow = ({ bond, rowNumber }: BondRowProps) => (
   <TableRow>
     <TableCell className={cn(cell, 'pl-6 text-muted-foreground')}>
       {rowNumber}
@@ -44,3 +44,5 @@ export const BondRow = ({ bond, rowNumber }: BondRowProps) => (
     </TableCell>
   </TableRow>
 );
+
+export default BondRow;

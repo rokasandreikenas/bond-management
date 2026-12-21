@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { TableMessage } from './table-message';
+import TableMessage from './table-message';
 
 type BondsEmptyProps = {
   filtered: boolean;
   onClearFilters: () => void;
 };
 
-export const BondsEmpty = ({ filtered, onClearFilters }: BondsEmptyProps) =>
+const BondsEmpty = ({ filtered, onClearFilters }: BondsEmptyProps) =>
   filtered ? (
     <TableMessage
       title="No bonds match these filters"
@@ -32,3 +32,5 @@ export const BondsEmpty = ({ filtered, onClearFilters }: BondsEmptyProps) =>
       }
     />
   );
+
+export default BondsEmpty;

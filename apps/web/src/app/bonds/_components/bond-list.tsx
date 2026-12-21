@@ -11,18 +11,18 @@ import {
   serializeBondListParams,
   toBondListQuery,
 } from '@/utils/search-params';
-import { BondFilters } from './bond-filters';
-import { BondPagination } from './bond-pagination';
-import { BondRow } from './bond-row';
-import { BondTable } from './bond-table';
-import { BondsEmpty } from './bonds-empty';
-import { BondsError } from './bonds-error';
-import { PageOutOfRange } from './page-out-of-range';
-import { SkeletonRows } from './skeleton-rows';
+import BondFilters from './bond-filters';
+import BondPagination from './bond-pagination';
+import BondRow from './bond-row';
+import BondTable from './bond-table';
+import BondsEmpty from './bonds-empty';
+import BondsError from './bonds-error';
+import PageOutOfRange from './page-out-of-range';
+import SkeletonRows from './skeleton-rows';
 
 const MAX_SKELETON_ROWS = 10;
 
-export const BondList = () => {
+const BondList = () => {
   const pathname = usePathname();
   const [params, setParams] = useQueryStates(bondListParsers, {
     history: 'push',
@@ -120,3 +120,5 @@ export const BondList = () => {
     </>
   );
 };
+
+export default BondList;

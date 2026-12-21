@@ -15,7 +15,7 @@ const BARS = [
 ];
 const CELL_PADDING = ['pl-6', '', '', '', '', 'pl-9', '', 'pr-6'];
 
-export const SkeletonRows = ({ count }: { count: number }) =>
+const SkeletonRows = ({ count }: { count: number }) =>
   Array.from({ length: count }, (_, row) => (
     <TableRow key={row} aria-hidden className="hover:bg-transparent">
       {BARS.map((bar, column) => (
@@ -34,3 +34,5 @@ export const SkeletonRows = ({ count }: { count: number }) =>
       ))}
     </TableRow>
   ));
+
+export default SkeletonRows;

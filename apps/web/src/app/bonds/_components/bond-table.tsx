@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/table';
 import type { SortState } from '@/types/bond-list';
 import { cn } from '@/utils/cn';
-import { SortHeader } from './sort-header';
+import SortHeader from './sort-header';
 
 type BondTableProps = SortState & {
   onSort?: (field: BondSortField) => void;
@@ -19,12 +19,7 @@ type BondTableProps = SortState & {
   children: ReactNode;
 };
 
-export const BondTable = ({
-  busy,
-  stale,
-  children,
-  ...sortProps
-}: BondTableProps) => (
+const BondTable = ({ busy, stale, children, ...sortProps }: BondTableProps) => (
   <div className="overflow-hidden rounded-lg border">
     <Table
       aria-label="Bonds"
@@ -68,3 +63,5 @@ export const BondTable = ({
     </Table>
   </div>
 );
+
+export default BondTable;

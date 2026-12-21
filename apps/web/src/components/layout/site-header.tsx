@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-export const SiteHeader = ({ action }: { action?: ReactNode }) => (
+const SiteHeader = ({ action }: { action?: ReactNode }) => (
   <header className="h-21 border-b border-border">
     <div className="mx-auto flex h-full w-full max-w-[1152px] items-center justify-between px-6">
       <Link
@@ -14,3 +14,5 @@ export const SiteHeader = ({ action }: { action?: ReactNode }) => (
     </div>
   </header>
 );
+
+export default SiteHeader;

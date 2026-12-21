@@ -1,12 +1,12 @@
 import { Button } from '@/components/ui/button';
-import { TableMessage } from './table-message';
+import TableMessage from './table-message';
 
 type PageOutOfRangeProps = {
   page: number;
   onFirstPage: () => void;
 };
 
-export const PageOutOfRange = ({ page, onFirstPage }: PageOutOfRangeProps) => (
+const PageOutOfRange = ({ page, onFirstPage }: PageOutOfRangeProps) => (
   <TableMessage
     title={`Page ${page} is past the last page`}
     action={
@@ -20,3 +20,5 @@ export const PageOutOfRange = ({ page, onFirstPage }: PageOutOfRangeProps) => (
     }
   />
 );
+
+export default PageOutOfRange;

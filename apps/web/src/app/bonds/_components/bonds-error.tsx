@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { describeError } from '@/utils/describe-error';
-import { TableMessage } from './table-message';
+import TableMessage from './table-message';
 
 type BondsErrorProps = {
   error: Error;
@@ -8,7 +8,7 @@ type BondsErrorProps = {
   retrying: boolean;
 };
 
-export const BondsError = ({ error, onRetry, retrying }: BondsErrorProps) => (
+const BondsError = ({ error, onRetry, retrying }: BondsErrorProps) => (
   <TableMessage
     alert
     title="Couldn’t load bonds"
@@ -25,3 +25,5 @@ export const BondsError = ({ error, onRetry, retrying }: BondsErrorProps) => (
     }
   />
 );
+
+export default BondsError;

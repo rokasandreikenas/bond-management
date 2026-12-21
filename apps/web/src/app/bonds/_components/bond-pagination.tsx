@@ -8,8 +8,8 @@ import {
 import type { PageSize } from '@/types/bond-list';
 import { cn } from '@/utils/cn';
 import { pageRange } from '@/utils/page-range';
-import { PageArrow } from './page-arrow';
-import { PageSizeSelect } from './page-size-select';
+import PageArrow from './page-arrow';
+import PageSizeSelect from './page-size-select';
 
 type BondPaginationProps = {
   page: number;
@@ -20,7 +20,7 @@ type BondPaginationProps = {
   onSizeChange: (size: PageSize) => void;
 };
 
-export const BondPagination = ({
+const BondPagination = ({
   page,
   size,
   total,
@@ -82,3 +82,5 @@ export const BondPagination = ({
     </div>
   );
 };
+
+export default BondPagination;

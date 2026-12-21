@@ -1,13 +1,13 @@
 'use client';
 
-import { BondFilters } from './bond-filters';
-import { BondTable } from './bond-table';
-import { SkeletonRows } from './skeleton-rows';
+import BondFilters from './bond-filters';
+import BondTable from './bond-table';
+import SkeletonRows from './skeleton-rows';
 
 const noop = () => {};
 
 /** Shown while the client reads the URL; matches the loaded layout so nothing jumps. */
-export const BondListFallback = () => (
+const BondListFallback = () => (
   <>
     <BondFilters
       name=""
@@ -20,3 +20,5 @@ export const BondListFallback = () => (
     </BondTable>
   </>
 );
+
+export default BondListFallback;

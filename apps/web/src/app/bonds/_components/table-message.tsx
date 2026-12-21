@@ -17,7 +17,7 @@ type TableMessageProps = {
   alert?: boolean;
 };
 
-export const TableMessage = ({
+const TableMessage = ({
   title,
   description,
   action,
@@ -39,3 +39,5 @@ export const TableMessage = ({
     </TableCell>
   </TableRow>
 );
+
+export default TableMessage;
