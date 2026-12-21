@@ -37,3 +37,13 @@
 - Postgres runs on port 5440, so it doesn't clash with a local one.
 - The seed (Appendix A plus 30 bonds) inserts rows directly, so it can include matured bonds.
   Running it again resets the tables.
+
+## Web
+
+- **The URL is the state** for the list (filters, sort, page), via nuqs: links are shareable and
+  the back button works.
+- **Fetched in the browser** from the separate API with TanStack Query; the previous page stays on
+  screen while the next one loads.
+- **Decimals are formatted as strings** (digit grouping only, never `Number()`), so the digits shown
+  are the digits stored. Dates show the UTC day.
+- Loading, empty and error states are explicit; errors show the API's message and a retry.
