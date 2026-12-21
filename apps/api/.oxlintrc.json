@@ -3,7 +3,13 @@
   "rules": {
     "typescript/no-floating-promises": "error",
     "func-style": ["error", "expression"],
-    "prefer-arrow-callback": "error"
+    "prefer-arrow-callback": "error",
+    "unicorn/filename-case": [
+      "error",
+      {
+        "case": "kebabCase"
+      }
+    ]
   },
   "env": {
     "node": true
