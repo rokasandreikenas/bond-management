@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { cn } from 'cn';
 
 import { Button } from '@/components/ui/button';
-import { LuChevronLeft, LuChevronRight, LuEllipsis } from 'react-icons/lu';
+import { LuEllipsis } from 'react-icons/lu';
 
 const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => {
   return (
@@ -62,42 +62,6 @@ const PaginationLink = ({
   );
 };
 
-const PaginationPrevious = ({
-  className,
-  text = 'Previous',
-  ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) => {
-  return (
-    <PaginationLink
-      aria-label="Go to previous page"
-      size="default"
-      className={cn('pl-1.5!', className)}
-      {...props}
-    >
-      <LuChevronLeft data-icon="inline-start" />
-      <span className="hidden sm:block">{text}</span>
-    </PaginationLink>
-  );
-};
-
-const PaginationNext = ({
-  className,
-  text = 'Next',
-  ...props
-}: React.ComponentProps<typeof PaginationLink> & { text?: string }) => {
-  return (
-    <PaginationLink
-      aria-label="Go to next page"
-      size="default"
-      className={cn('pr-1.5!', className)}
-      {...props}
-    >
-      <span className="hidden sm:block">{text}</span>
-      <LuChevronRight data-icon="inline-end" />
-    </PaginationLink>
-  );
-};
-
 const PaginationEllipsis = ({
   className,
   ...props
@@ -124,6 +88,4 @@ export {
   PaginationEllipsis,
   PaginationItem,
   PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
 };
