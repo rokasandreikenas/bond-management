@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: 'Bond Register',
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
-  return (
-    <html lang="en">
-      <body className="min-h-screen bg-white text-zinc-900 antialiased">
-        {children}
-      </body>
-    </html>
-  );
-}
+const RootLayout = ({ children }: LayoutProps<'/'>) => (
+  <html lang="en">
+    <body className="min-h-screen bg-white text-zinc-900 antialiased">
+      {children}
+    </body>
+  </html>
+);
+
+export default RootLayout;
