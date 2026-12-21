@@ -59,3 +59,4 @@
 - **Decimals are formatted as strings** (digit grouping only, never `Number()`), so the digits shown
   are the digits stored. Dates show the UTC day.
 - Loading, empty and error states are explicit; errors show the API's message and a retry.
+- shadcn/ui (Radix) themed with the Paper tokens; one icon set, react-icons (Lucide).

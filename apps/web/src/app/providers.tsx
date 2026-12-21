@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { useState, type ReactNode } from 'react';
-import { ApiError } from '@/lib/api';
+import { ApiError } from '@/api/client';
 
 const createQueryClient = () =>
   new QueryClient({

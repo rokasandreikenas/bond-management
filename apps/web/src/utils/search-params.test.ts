@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { toBondListQuery, type BondListParams } from './search-params';
+import type { BondListParams } from '@/types/bond-list';
+import { effectiveName, toBondListQuery } from './search-params';
 
 const defaults: BondListParams = {
   page: 1,
@@ -36,5 +37,12 @@ describe('toBondListQuery', () => {
 
   it('clamps the page to 1', () => {
     expect(toBondListQuery({ ...defaults, page: -4 }).page).toBe(1);
+  });
+});
+
+describe('effectiveName', () => {
+  it('trims, and drops names under 3 characters', () => {
+    expect(effectiveName('  ab ')).toBe('');
+    expect(effectiveName(' abc ')).toBe('abc');
   });
 });

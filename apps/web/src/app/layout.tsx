@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Zilla_Slab } from 'next/font/google';
+import { cn } from '@/utils/cn';
 import { Providers } from './providers';
 import './globals.css';
 
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = ({ children }: LayoutProps<'/'>) => (
-  <html lang="en" className={`${inter.variable} ${zillaSlab.variable}`}>
-    <body className="min-h-screen bg-bg font-sans text-text antialiased">
+  <html lang="en" className={cn(inter.variable, zillaSlab.variable)}>
+    <body className="min-h-screen antialiased">
       <Providers>{children}</Providers>
     </body>
   </html>
