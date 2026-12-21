@@ -25,14 +25,10 @@ const CreateBondForm = () => {
   });
   const createBond = useCreateBondMutation();
 
-  const showServerErrors = (error: Error) => {
+  // 422 and 409 point at fields by path (coupons.3.payAt); anything else goes above the form.
+  const showServerErrors = (error: unknown) => {
     const fieldErrors =
       error instanceof ApiError ? error.errors.filter((e) => e.path) : [];
-    if (fieldErrors.length === 0) {
-      form.setError('root.server', { message: describeError(error) });
-      return;
-    }
-    // 422 and 409 point at fields by path, e.g. coupons.3.payAt.
     fieldErrors.forEach(({ path, rule, message }, i) =>
       form.setError(
         path as BondFormPath,
@@ -40,13 +36,19 @@ const CreateBondForm = () => {
         { shouldFocus: i === 0 },
       ),
     );
+    if (fieldErrors.length === 0) {
+      form.setError('root.server', { message: describeError(error) });
+    }
   };
 
-  const onSubmit = form.handleSubmit((bond) =>
-    createBond
-      .mutateAsync(bond)
-      .then(() => router.push('/bonds'), showServerErrors),
-  );
+  const onSubmit = form.handleSubmit(async (bond) => {
+    try {
+      await createBond.mutateAsync(bond);
+      router.push('/bonds');
+    } catch (error) {
+      showServerErrors(error);
+    }
+  });
 
   return (
     <FormProvider {...form}>
