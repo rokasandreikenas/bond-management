@@ -43,7 +43,7 @@ describe('POST /bonds', () => {
       nominalValue: '100.00',
       totalSupply: '10000',
       interestInterval: 'semiannual',
-      interestRate: '3.75',
+      interestRate: '3.7500',
       issuedAt: '2026-09-01T00:00:00.000Z',
       matureAt: '2030-09-01T00:00:00.000Z',
       reference: 'Prospectus No. 12345',

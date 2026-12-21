@@ -102,7 +102,7 @@ describe('GET /bonds', () => {
         nominalValue: '1000.00',
         totalSupply: '1000',
         interestInterval: 'annual',
-        interestRate: '5',
+        interestRate: '5.0000',
         issuedAt: '2024-01-01T00:00:00.000Z',
         matureAt: '2030-01-01T00:00:00.000Z',
         reference: 'Seed',
