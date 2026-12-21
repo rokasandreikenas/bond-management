@@ -37,3 +37,15 @@
 - Postgres runs on port 5440, so it doesn't clash with a local one.
 - The seed (Appendix A plus 30 bonds) inserts rows directly, so it can include matured bonds.
   Running it again resets the tables.
+
+## API
+
+- **REST, not tRPC**: the spec defines REST status codes, and tRPC would bypass Nest's pipes and
+  filters. Bodies and queries are validated with the contract's zod schemas.
+- **400 vs 422**: 400 when the body isn't valid JSON, 422 when it breaks a rule. Every error body
+  is `{ message, errors }`.
+- **409 comes from the database**: the unique constraint on `ticker` decides; checking first would race.
+- **One transaction** creates the bond and its coupons. An e2e test makes the coupon insert fail
+  and checks that no bond is left.
+- The name filter escapes `\`, `%` and `_`, so they match literally.
+- Offset pagination with a count. Fine at this size; keyset pagination would be next.
