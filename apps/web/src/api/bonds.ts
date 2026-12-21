@@ -1,4 +1,9 @@
-import type { BondListQuery, BondListResponse } from '@bond/contract';
+import type {
+  BondListQuery,
+  BondListResponse,
+  BondWithCouponsDto,
+  CreateBond,
+} from '@bond/contract';
 import { apiClient } from './client';
 
 export const listBonds = async (query: BondListQuery, signal?: AbortSignal) => {
@@ -7,5 +12,10 @@ export const listBonds = async (query: BondListQuery, signal?: AbortSignal) => {
     params: { ...query, status: query.status?.join(',') },
     signal,
   });
+  return data;
+};
+
+export const createBond = async (input: CreateBond) => {
+  const { data } = await apiClient.post<BondWithCouponsDto>('/bonds', input);
   return data;
 };

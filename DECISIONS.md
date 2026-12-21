@@ -60,3 +60,12 @@
   are the digits stored. Dates show the UTC day.
 - Loading, empty and error states are explicit; errors show the API's message and a retry.
 - shadcn/ui (Radix) themed with the Paper tokens; one icon set, react-icons (Lucide).
+- **The form validates with the API's own schema** (React Hook Form + `zodResolver(createBondSchema)`).
+  Inputs hold strings and `YYYY-MM-DD` dates and are mapped to the API shape first, so client and
+  server errors share paths: a 422 `coupons.3.payAt` or a 409 `ticker` lands on that input.
+- **Coupon № is read-only**: rows are numbered by position and renumber when one is removed.
+- **The summary card is a preview only.** Total nominal and annual interest are exact; the
+  per-coupon figure is rounded to the minor unit and marked `≈`. Amounts are never filled in for the
+  user.
+- **Form tests** cover what the schema can't: schedule generation, renumbering and server errors
+  landing on the right inputs (Vitest + Testing Library). No browser e2e.

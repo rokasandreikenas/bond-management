@@ -1,6 +1,6 @@
 import { ApiError } from '@/api/client';
 
-export const describeError = (error: Error) => {
+export const describeError = (error: unknown) => {
   if (!(error instanceof ApiError)) {
     return 'The server could not be reached. Check your connection and try again.';
   }

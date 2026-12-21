@@ -50,5 +50,8 @@ export const totalSupply = z
   );
 
 export const isoDate = z.iso.datetime({
-  error: 'Must be an ISO date, e.g. 2026-09-01T00:00:00.000Z',
+  error: (issue) =>
+    issue.input === ''
+      ? 'Date is required'
+      : 'Must be an ISO date, e.g. 2026-09-01T00:00:00.000Z',
 });
