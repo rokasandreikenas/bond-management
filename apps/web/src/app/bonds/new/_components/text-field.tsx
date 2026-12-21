@@ -22,7 +22,6 @@ type TextFieldProps = {
   readOnly?: boolean;
   prefix?: ReactNode;
   suffix?: ReactNode;
-  // Coupon cells: shorter, with the label only for screen readers.
   compact?: boolean;
   className?: string;
 };
