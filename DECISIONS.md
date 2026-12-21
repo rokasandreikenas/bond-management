@@ -8,6 +8,8 @@
 - **oxlint**: Nest 12 ships with it, and `eslint-config-next` doesn't support ESLint 10 yet.
   Not every ESLint rule has an equivalent.
 - Arrow functions everywhere except Nest class methods, enforced by lint.
+- **CI** (GitHub Actions) runs format, lint, typecheck, unit and e2e tests (real Postgres) and the
+  build on every PR. `main` only takes PRs with a green run, and Railway deploys after CI passes.
 
 ## Money
 
@@ -81,7 +83,10 @@
 
 ## Left out
 
-- Auth, editing and deleting bonds, a bond detail page.
+- Bond detail page, editing and deleting: not in the task. A detail page with the coupon schedule
+  would be the first thing to add.
+- Auth.
+- Monitoring, rate limiting and a health check endpoint.
 - i18n: the UI is English only, and dates show as `YYYY-MM-DD` in the list.
 - Production hosting: the demo runs on Railway; at Axiology it would go to Azure.
 
