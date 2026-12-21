@@ -1,1 +1,77 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* The app is dark-only; this keeps the components' `dark:` variants (tuned for shadcn's own palette) off. */
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn's variables, set to the tokens of the Paper file "Axiology — Bond Register". */
+:root {
+  color-scheme: dark;
+  --background: #1b171a;
+  --foreground: #f8fafc;
+  --card: #252024;
+  --card-foreground: #f8fafc;
+  --popover: #252024;
+  --popover-foreground: #f8fafc;
+  --primary: #0069ea;
+  --primary-foreground: #ffffff;
+  --secondary: #252024;
+  --secondary-foreground: #f8fafc;
+  --muted: #252024;
+  --muted-foreground: #94a3b8;
+  --accent: #16203a;
+  --accent-foreground: #f8fafc;
+  --destructive: #f87171;
+  --border: #3a3639;
+  --input: #3a3639;
+  --ring: #0069ea;
+  --live: #4ade80;
+  --dim: #6b6469;
+  --radius: 12px;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-zilla-slab), Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-live: var(--live);
+  --color-dim: var(--dim);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
